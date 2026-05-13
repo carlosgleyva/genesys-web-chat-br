@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Genesys Messenger Test - Sao Paulo</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+    <script type="text/javascript" charset="utf-8">
+      
+      // --- 1. CONFIGURACIÓN PRECONFIGURADA (SAO PAULO) ---
+      // Valores actualizados para apuntar a la región de Sudamérica
+      const defaultDeploymentId = '2bc8715e-c011-4f03-bf78-cda231f96df4';
+      const defaultRegion = 'sae1.pure.cloud'; 
+      const defaultEnvironment = 'prod-sae1';
+      
+      // --- 2. LÓGICA DINÁMICA ---
+      // Lee los parámetros de la URL (útil si lo integras en WebViews de Swift/Android)
+      const urlParams = new URLSearchParams(window.location.search);
+      
+      // Si existen parámetros en la URL, los usa; de lo contrario, usa los de Sao Paulo
+      const deploymentId = urlParams.get('deploymentId') || defaultDeploymentId;
+      const region = urlParams.get('region') || defaultRegion;
+      const environment = urlParams.get('environment') || defaultEnvironment;
+
+      // Log de depuración
+      console.log(`Cargando Genesys. ID: ${deploymentId}, Región: ${region}, Env: ${environment}`);
+
+      // --- 3. INYECCIÓN DEL SNIPPET ---
+      
+      // Construye la URL del script para sae1.pure.cloud
+      const scriptUrl = `https://apps.${region}/genesys-bootstrap/genesys.min.js`;
+      
+      const genesysConfig = {
+        environment: environment,
+        deploymentId: deploymentId
+      };
+
+      (function (g, e, n, es, ys) {
+        g['_genesysJs'] = e;
+        g[e] = g[e] || function () {
+          (g[e].q = g[e].q || []).push(arguments)
+        };
+        g[e].t = 1 * new Date();
+        g[e].c = es;
+        ys = document.createElement('script'); 
+        ys.async = 1; 
+        ys.src = n; 
+        ys.charset = 'utf-8'; 
+        document.head.appendChild(ys);
+      })(window, 'Genesys', scriptUrl, genesysConfig);
+
+    </script>
+</body>
+</html>
